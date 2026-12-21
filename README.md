@@ -1,4 +1,4 @@
-# Workscope
+# AI Job Market Analyzer
 
 **A wider view of the job market.** Workscope is a local job market intelligence app that turns job listing data into skill demand, role, salary, and career fit insights.
 
