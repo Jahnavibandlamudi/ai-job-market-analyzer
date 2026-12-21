@@ -1,75 +1,242 @@
 # AI Job Market Analyzer
+# Workscope
 
-**A wider view of the job market.** Workscope is a local job market intelligence app that turns job listing data into skill demand, role, salary, and career fit insights.
+**A wider view of the job market.**
 
-## What it does
+Workscope is a job market intelligence project I built using machine learning, data analytics, and full stack development.
 
-- Calculates listing, role, skill, experience, salary, and location summaries from the SQLite dataset.
-- Imports CSV listings with flexible column names, duplicate checks, basic cleaning, skill extraction, and import history.
-- Ranks in-demand skills and frequent skill pairs.
-- Estimates salary with a scikit-learn Random Forest when at least five salary-labeled listings exist. Holdout MAE, RMSE, and R² appear with at least eight listings.
-- Groups listings using TF-IDF and K-Means.
-- Compares a user's skills with a selected role using frequency-weighted demand.
-- Recommends listings using TF-IDF and cosine similarity.
-- Provides a responsive React dashboard, explorer, analysis tools, and dataset manager.
+The idea behind this project is to help students and job seekers understand which skills are in demand, explore job roles, estimate salaries, and identify skills they can learn for their target career.
 
-## Stack
+## About the Project
 
-React, TypeScript, Vite, Tailwind CSS, Recharts, Framer Motion, Lucide; FastAPI, Pydantic, SQLAlchemy, SQLite, pandas, NumPy, and scikit-learn. The database URL can be changed to a PostgreSQL SQLAlchemy URL for a hosted setup.
+I wanted to build a project that combines machine learning with a working web application.
+
+Workscope takes job listing data and turns it into interactive insights through a dashboard. Users can explore listings, compare skills, get salary estimates, and find job recommendations based on their preferences.
+
+## Features
+
+- **Market Dashboard** — View job counts, popular skills, salary ranges, role distribution, and location insights.
+- **Job Explorer** — Search listings and filter them by location, experience, and skills.
+- **Skill Intelligence** — Explore frequently requested skills and skill combinations.
+- **Salary Predictor** — Estimate annual salaries using a trained Random Forest model.
+- **Skill Gap Analyzer** — Compare your skills with the requirements of a target role.
+- **Job Recommendations** — Find relevant listings based on your skills and preferences.
+- **Model Performance** — View model evaluation metrics.
+- **Dataset Manager** — Import CSV files and view import history.
+
+## Tech Stack
+
+### Frontend
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Recharts
+- Framer Motion
+- Lucide React
+
+### Backend
+
+- Python
+- FastAPI
+- SQLAlchemy
+- Pydantic
+- SQLite
+
+### Machine Learning
+
+- Pandas
+- NumPy
+- Scikit-learn
+- TF-IDF
+- Random Forest
+- K-Means
+- Cosine Similarity
+
+## Machine Learning Features
+
+### Salary Prediction
+
+I used a Random Forest Regressor to estimate salaries from job titles, skills, locations, and experience levels.
+
+The model is evaluated using MAE, RMSE, and R² when enough salary data is available.
+
+### Job Clustering
+
+K-Means groups similar job listings using text features generated with TF-IDF.
+
+### Job Recommendations
+
+TF-IDF and cosine similarity help rank job listings according to the user's skills and preferred role.
+
+### Skill Gap Analysis
+
+The application compares a user's current skills with skills found in listings for a selected role.
+
+It also prioritizes missing skills based on their frequency in the dataset.
+
+## Project Structure
+
+```text
+Workscope/
+├── backend/
+│   ├── app/
+│   │   └── main.py
+│   ├── tests/
+│   ├── requirements.txt
+│   └── run.py
+├── src/
+│   ├── App.tsx
+│   ├── main.tsx
+│   ├── api.ts
+│   ├── types.ts
+│   └── style.css
+├── scripts/
+│   └── build-local.mjs
+├── .vscode/
+├── package.json
+├── setup.ps1
+├── start.ps1
+└── README.md
+```
+
+## Getting Started
+
+### Requirements
+
+Make sure you have the following installed.
+
+- Python 3.10 or newer
+- Node.js 20 or newer
+- VS Code
+
+### 1. Open the project
+
+Open the Workscope folder in VS Code.
+
+### 2. Install dependencies
+
+Open the PowerShell terminal in VS Code and run
+
+```powershell
+.\setup.ps1
+```
+
+This creates the Python environment and installs the required packages.
+
+### 3. Start the application
+
+After setup finishes, run
+
+```powershell
+.\start.ps1
+```
+
+The frontend and backend will start in separate terminals.
+
+### 4. Open Workscope
+
+Open this address in your browser
+
+http://127.0.0.1:5173/
+
+The FastAPI documentation is available at
+
+http://127.0.0.1:8000/docs
 
 ## Dataset
 
-No third-party dataset is bundled. On first run, Workscope creates a small **synthetic sample dataset** so the app can be explored immediately. Sample rows are visibly marked as synthetic and must not be interpreted as real labor-market statistics. Upload your own CSV from Dataset Manager to add listings. Sample rows are excluded from charts and ML analysis as soon as imported rows are present; if no imports exist, sample rows are used only to demonstrate the features. No external data source is claimed or attributed.
+The project includes a small synthetic dataset so the application can be explored immediately.
 
-The CSV importer recognizes common names such as `title`, `job_title`, `position`, or `role`; `company` or `employer`; `location` or `city`; `description` or `job_description`; `skills` or `required_skills`; `salary`, `salary_min`, and `salary_max`; `experience_level`; `employment_type`; `posted_date`; and `industry`. A title column is required. Skills are read from a supplied skills column or extracted from descriptions with a small editable vocabulary. Numeric salary values are treated as annual INR; values marked LPA/lakh are scaled to INR. Convert other currencies and units to annual INR before import.
+The sample records are for demonstration purposes and do not represent actual job market statistics.
 
-## Project layout
+You can upload your own CSV file through the Dataset Manager.
 
-```text
-backend/app/main.py    FastAPI routes, SQLAlchemy models, data pipeline, and ML services
-backend/run.py         Local API entry point
-src/                   React application, API client, and styles
-backend/insightly.db   Created automatically on first backend run
+Supported columns include
+
+- `job_title`
+- `company`
+- `location`
+- `description`
+- `skills`
+- `salary`
+- `experience_level`
+- `employment_type`
+- `posted_date`
+
+A job title column is required.
+
+Salary values should be converted to annual INR before importing.
+
+Once real listings are imported, the analysis uses those records and excludes the synthetic examples.
+
+## API Endpoints
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/api/health` | GET | Check backend status |
+| `/api/dashboard/overview` | GET | Dashboard statistics |
+| `/api/jobs` | GET | Explore job listings |
+| `/api/jobs/import` | POST | Import a CSV file |
+| `/api/ml/predict-salary` | POST | Estimate salary |
+| `/api/ml/skill-gap` | POST | Analyze missing skills |
+| `/api/ml/recommend-jobs` | POST | Recommend job listings |
+| `/api/ml/cluster-jobs` | POST | Group similar jobs |
+| `/api/models/performance` | GET | View model metrics |
+
+## Running Tests
+
+For backend tests
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m pytest
 ```
 
-## Run locally
+For frontend checks, run these from the project folder
 
-Requirements: Python 3.10+ and Node.js 20+.
+```powershell
+npm run lint
+npm run build
+```
 
-1. Open this folder in VS Code.
-2. In a PowerShell terminal, run the one-time setup:
+## What I Learned
 
-   ```powershell
-   .\setup.ps1
-   ```
+While building this project, I learned more about
 
-3. Start Workscope by running `.\start.ps1`, or open **Terminal → Run Task → Start Workscope** in VS Code. The script opens the API in a separate PowerShell window and runs Vite in the VS Code terminal.
+- Connecting React to a FastAPI backend
+- Working with SQLite using SQLAlchemy
+- Cleaning and processing job listing data
+- Applying machine learning to real application features
+- Using TF-IDF for text analysis
+- Building interactive charts with Recharts
+- Structuring a full stack project
 
-   Open the local Vite address (normally <http://127.0.0.1:5173>). The API and interactive docs are at <http://127.0.0.1:8000> and <http://127.0.0.1:8000/docs>.
+## Current Limitations
 
-On Windows, `start.ps1` opens both processes in separate PowerShell windows after dependencies are installed. To set another API origin, copy `.env.example` to `.env` and set `VITE_API_URL`; Vite loads frontend environment variables at startup.
+- The included dataset is synthetic.
+- Salary estimates depend on the quality and size of the imported dataset.
+- The skill dictionary covers a limited set of terms.
+- CSV columns are mapped automatically.
+- The application currently runs locally.
 
-## API overview
+## Future Improvements
 
-- `GET /api/dashboard/overview`, `/skill-demand`, `/role-distribution`, `/salary-insights`, `/experience-distribution`
-- `GET /api/jobs`, `/api/jobs/{id}`, `/api/jobs/filters`; `POST /api/jobs/import`
-- `POST /api/ml/predict-salary`, `/cluster-jobs`, `/skill-gap`, `/recommend-jobs`
-- `GET /api/analytics/top-skills`, `/skills-by-role`, `/salary-by-role`, `/location-insights`
-- `GET /api/models/performance`; `POST /api/models/retrain`
-- `GET /api/datasets/stats`, `/datasets/imports`
+- Add more public job datasets
+- Support multiple currencies
+- Improve salary prediction with more training data
+- Add resume upload and skill extraction
+- Add user accounts and saved career profiles
+- Deploy the frontend and backend online
 
-The API docs show request shapes and query filters. Job results are paginated by `page` and `page_size`.
+## Project Status
 
-## Model notes and limitations
+Workscope is a working local portfolio project that I plan to continue improving.
 
-Salary training uses title, location, experience, employment type, and skills as TF-IDF features, with a Random Forest regressor. A random holdout is used when there are at least eight labeled rows; smaller datasets still train for estimates at five rows, but no fabricated evaluation metrics are reported. Estimates reflect only the provided records and are not guaranteed compensation.
+## Author
 
-Clustering uses TF-IDF text features and configurable K-Means; it reports representative titles and frequent skills, not an accuracy score. Recommendations use TF-IDF cosine similarity. Skill extraction uses a maintainable dictionary rather than a large language model. Results are limited by dataset coverage, text quality, currency consistency, and the vocabulary. The SQLite database is local and the first importer stores rows in one transaction. Authentication, enterprise access control, provenance verification, and background model workers are outside this local portfolio build.
-
-## Deployment
-
-For a Python host such as Render, install `backend/requirements.txt`, run `uvicorn app.main:app --host 0.0.0.0 --port $PORT` with `backend` as the working directory, and configure `DATABASE_URL` and `CORS_ORIGINS`. Use a persistent PostgreSQL database for hosted data. For Vercel, build from the repository root with `npm run build` and publish `dist`; set `VITE_API_URL` to the deployed API's `/api` URL. The API's `CORS_ORIGINS` must include the deployed frontend origin. No deployment is configured or claimed here.
-
+Built by a student interested in machine learning, data science, and full stack development.
 ## Checks
 
 Backend tests: `cd backend; pytest`. Frontend production build: `npm run build`. Lint: `npm run lint`.
