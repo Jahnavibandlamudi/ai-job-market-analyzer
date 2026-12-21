@@ -234,9 +234,6 @@ While building this project, I learned more about
 
 Workscope is a working local portfolio project that I plan to continue improving.
 
-## Author
-
-Built by a student interested in machine learning, data science, and full stack development.
 ## Checks
 
 Backend tests: `cd backend; pytest`. Frontend production build: `npm run build`. Lint: `npm run lint`.
